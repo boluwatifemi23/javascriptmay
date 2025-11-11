@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<style>
+    .app-container {
+        padding: 30px;
+        background: black;
+        border-radius: 20px;
+    }
+
+    .dm-serif-display-regular {
+        font-family: "DM Serif Display", serif;
+        font-weight: 400;
+        font-style: normal;
+    }
+
+    .form-section {
+        background-color: #e3f2fd;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+    }
+
+    .form-control {
+        border-radius: 10px;
+    }
+
+    .btn {
+        border-radius: 10px;
+        transition: all 0.2s ease-in-out;
+    }
+
+    .btn:hover {
+        transform: scale(1.03);
+    }
+
+    .table th,
+    .table td {
+        vertical-align: middle;
+        text-align: center;
+    }
+
+    .alert {
+        border-radius: 10px;
+    }
+
+    .table-responsive{
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+</style>
+
+<body>
+
+    <div class="container my-5">
+        <div class="app-container">
+            <h2 class="text-center text-primary mb-4 dm-serif-display-regular ">STUDENT RECORD MANAGER</h2>
+            <div class="alert alert-danger text-center" id="warningMsg" style="display: none;">
+                All input fields are required!
+            </div>
+
+            <div class="form-section">
+                <div class="row g-3">
+                    <div class="col-md-4"><input type="Fullname" placeholder="Fullname" class="form-control"
+                            id="fullname"></div>
+                    <div class="col-md-4">
+                        <select name="" id="course" class="form-control">
+                            <option value=""> --Select Course-- </option>
+                            <option value="Microbiology">Microbiology</option>
+                            <option value="Biotechnology">Biotechnology</option>
+                            <option value="CyberSecurity">CyberSecurity</option>
+                            <option value="SoftwareEngineering">SoftwareEngineering</option>
+                            <option value="DataAnalysis">Data Analysis</option>
+                            <option value="Biochemistry">Biochemistry</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4"><input type="number" name="" id="year" placeholder="Year"
+                            class="form-control">
+                    </div>
+                    <div class="col-md-4"><input type="number" name="" id="MatricNumber" placeholder="Matric Number"
+                            class="form-control"></div>
+                    <div class="col-md-4"><input type="radio" name="" id="malegender">
+                        <label for="Gender">Male</label>
+                        <input type="radio" name="" id="femalegender">
+                        <label for="Gender">Female</label>
+                        <input type="radio" name="" id="nonBinary">
+                        <label for="non-binary">Others</label>
+                    </div>
+                    <div class="col-md-4"><input type="date" name="" id="DateOfBirth" class="form-control"></div>
+                    <div class="col-md-4"><input type="number" name="" id="PhoneNumber" placeholder="Phonenumber"
+                            class="form-control"></div>
+                    <div class="col-md-4"><input type="email" name="" id="Email" placeholder="Email"
+                            class="form-control">
+                    </div>
+                    <div class="col-md-4"><input type="Address" placeholder="House Address" class="form-control"
+                            id="HouseAddress"></div>
+                    <div class="col-md-6 d-grid">
+                        <button class="btn btn-outline-success" onclick="addStudent()"> Add Student</button>
+                    </div>
+                    <div class="col-md-6 d-grid">
+                        <button class="btn btn-outline-danger" onclick="clearAllStudents()">Clear All Records</button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>STUDENT NAME</th>
+                        <th>COURSE</th>
+                        <th>YEAR</th>
+                        <th>MATRICULATION NUMBER</th>
+                        <th>GENDER</th>
+                        <th>DATE OF BIRTH</th>
+                        <th>PHONE NUMBER</th>
+                        <th>EMAIL</th>
+                        <th>ADDRESS</th>
+                        <th>Update</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+            </div>
+            <span id="studentCount" style="color: whitesmoke; font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; border: 2px solid white; background-color: green; border-radius: 10px; width: 20vw; display: none;"></span>
+        </div>
+    </div>
+
+
+    <script>
+        let allStudents = [];
+
+        const addStudent = () => {
+            let fullname = document.getElementById("fullname").value.trim();
+            let course = document.getElementById("course").value.trim();
+            let year = document.getElementById("year").value.trim();
+            let MatricNumber = document.getElementById("MatricNumber").value.trim();
+            let DateOfBirth = document.getElementById("DateOfBirth").value.trim();
+            let PhoneNumber = document.getElementById("PhoneNumber").value.trim();
+            let Email = document.getElementById("Email").value.trim();
+            let HouseAddress = document.getElementById("HouseAddress").value.trim();
+            let warningMsg = document.getElementById("warningMsg");
+
+            let gender = '';
+            if (document.getElementById("malegender").checked) gender = "Male";
+            else if (document.getElementById("femalegender").checked) gender = "Female"
+            else if (document.getElementById("nonBinary").checked) gender = "other"
+
+            if (!fullname || !course || !year || !MatricNumber || !gender || !DateOfBirth || !PhoneNumber || !Email || !HouseAddress) {
+                warningMsg.style.display = "block";
+                return;
+            }
+
+            warningMsg.style.display = "none";
+
+            let students = {
+                fullname,
+                course,
+                year,
+                MatricNumber,
+                gender,
+                DateOfBirth,
+                PhoneNumber,
+                Email,
+                HouseAddress
+            };
+
+            allStudents.push(students);
+            localStorage.setItem("students", JSON.stringify(allStudents));
+
+            displayStudents();
+
+            document.getElementById("fullname").value = '';
+            document.getElementById("course").value = '';
+            document.getElementById("year").value = '';
+            document.getElementById("MatricNumber").value = '';
+            document.getElementById("DateOfBirth").value = '';
+            document.getElementById("PhoneNumber").value = '';
+            document.getElementById("Email").value = '';
+            document.getElementById("HouseAddress").value = '';
+            document.getElementById("malegender").checked = false;
+            document.getElementById("femalegender").checked = false;
+            document.getElementById("nonBinary").checked = false;
+        }
+
+        const displayStudents = () => {
+            
+
+            let tableBody = document.getElementById("tableBody");
+            let html = "";
+            
+            for (let i = 0; i < allStudents.length; i++) {
+                html += `<tr>
+                            <td>${i + 1}</td>
+                            <td>${allStudents[i].fullname}</td>
+                            <td>${allStudents[i].course}</td>
+                            <td>${allStudents[i].year}</td>
+                            <td>${allStudents[i].MatricNumber}</td>
+                            <td>${allStudents[i].gender}</td>
+                            <td>${allStudents[i].DateOfBirth}</td>
+                            <td>${allStudents[i].PhoneNumber}</td>
+                            <td>${allStudents[i].Email}</td>
+                            <td>${allStudents[i].HouseAddress}</td>
+                            <td><button class="btn btn-info btn-sm" onclick="updateStudentData(${i})">Update</button></td>
+                            <td><button class="btn btn-danger btn-sm" onclick="deleteStudentData(${i})">Delete</button></td>
+                    </tr>`
+
+                    tableBody.innerHTML = html;
+                    studentCount.style.display = "block"
+                    document.getElementById("studentCount").innerText = `Total Students:  ${allStudents.length}`;
+            }
+        }
+
+        function updateStudentData(i) {
+            let newfullname = prompt("Enter New Student Name", allStudents[i].fullname);
+            let newCourse = prompt("Enter New Course", allStudents[i].course);
+            let newYear = prompt("Enter New Year", allStudents[i].year);
+            let newMatricNumber = prompt("Enter New Matric Number", allStudents[i].MatricNumber);
+            let newgender = prompt("Enter new Gender", allStudents[i].gender);
+            let newDateOfBirth = prompt("Enter new Gender", allStudents[i].DateOfBirth);
+            let newPhoneNumber = prompt("Enter a new PhoneNumber", allStudents[i].PhoneNumber);
+            let newEmail = prompt("Enter a new Email", allStudents[i].Email);
+            let newHouseAddress = prompt("Enter a new PhoneNumber", allStudents[i].HouseAddress);
+
+            if(newfullname || newCourse || newYear || newMatricNumber || newgender || newDateOfBirth || newPhoneNumber || newEmail || newHouseAddress){
+                allStudents[i].fullname = newfullname.trim();
+                allStudents[i].course = newCourse.trim();
+                allStudents[i].year = newYear.trim();
+                allStudents[i].MatricNumber = newMatricNumber();
+                allStudents[i].gender = newgender();
+                allStudents[i].DateOfBirth = newDateOfBirth();
+                allStudents[i].PhoneNumber = newPhoneNumber();
+                allStudents[i].Email = newEmail.trim();
+                allStudents[i].HouseAddress = newHouseAddress();
+                localStorage.setItem("students", JSON.stringify(allStudents));
+                displayStudents();
+            }
+        }
+
+    </script>
+</body>
+
+</html>

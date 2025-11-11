@@ -1,0 +1,28 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-image: url(mediafile/backgroundimg.png);
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+}
+
+.mmat{
+    border: 2px solid black;
+    border-radius: 10px;
+}
+
+.flexme{
+    display: flex;
+    justify-content: center;  
+    align-items: center;
+    gap: 10px;
+}
+.flexme2{
+    display: flex;
+}
+

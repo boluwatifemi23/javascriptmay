@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="javascriptplayground.css">
+</head>
+
+<body>
+
+
+    <!-- <button onclick="changetext()">Click Me</button>
+    <p id="findme">Hello</p>
+
+    <script>
+
+        function changetext(){
+            let findme = document.getElementById('findme')
+            if(findme){
+
+                // findme.innerHTML = ''
+                findme.innerHTML = 'You clicked the button';
+            }
+            
+        }
+    </script> -->
+
+    <div class="welcometoo1">
+        <p id="welcome"></p>
+    </div>
+
+
+
+    <div class="flexit">
+        <div>
+            <button class="button" onclick="checker()">
+                <div class="blob1"></div>
+                <div class="blob2"></div>
+                <div class="inner">Odd/Even Checker</div>
+            </button>
+        </div>
+
+        <div>
+            <button class="button" onclick="fizz()">
+                <div class="blob1"></div>
+                <div class="blob2"></div>
+                <div class="inner">FizzBuzz</div>
+            </button>
+        </div>
+
+        <div>
+            <button class="button" onclick="grades()">
+                <div class="blob1"></div>
+                <div class="blob2"></div>
+                <div class="inner">Grading System</div>
+            </button>
+        </div>
+
+        <div>
+            <button class="button" onclick="loop()">
+                <div class="blob1"></div>
+                <div class="blob2"></div>
+                <div class="inner">Loop Output</div>
+            </button>
+        </div>
+
+        <div>
+            <button class="button" onclick="calculator()">
+                <div class="blob1"></div>
+                <div class="blob2"></div>
+                <div class="inner">Calculator</div>
+            </button>
+        </div>
+
+        <div>
+            <button class="button" onclick="temperatureconverter()">
+                <div class="blob1"></div>
+                <div class="blob2"></div>
+                <div class="inner">Temperature Converter</div>
+            </button>
+        </div>
+
+         <div>
+            <button class="button" onclick="palindromechecker()">
+                <div class="blob1"></div>
+                <div class="blob2"></div>
+                <div class="inner">Palindrome Checker</div>
+            </button>
+        </div>
+
+         <div>
+            <button class="button" onclick="typingspeedtest()">
+                <div class="blob1"></div>
+                <div class="blob2"></div>
+                <div class="inner">Typing Speed Test</div>
+            </button>
+        </div>
+
+         <div>
+            <button class="button" onclick="simplequizgame()">
+                <div class="blob1"></div>
+                <div class="blob2"></div>
+                <div class="inner">Simple Quiz Game</div>
+            </button>
+        </div>
+        
+        <div>
+            <button class="button" onclick="lights()">
+                <div class="blob1"></div>
+                <div class="blob2"></div>
+                <div class="inner">Light Bulb Toggle</div>
+            </button>
+        </div>
+
+        <div>
+            <button class="button" onclick="theme()">
+                <div class="blob1"></div>
+                <div class="blob2"></div>
+                <div class="inner">Theme Switcher</div>
+            </button>
+        </div>
+    </div>
+
+    <div class="displayhere">
+        <div class="card" id="displayheretoo">
+
+        </div>
+    </div>
+
+
+
+
+
+    <script>
+        let welcome = prompt('Input Your name')
+        document.getElementById('welcome').innerHTML = `Hello ${welcome}, Welcome to My Javascript Playground`
+
+
+        function checker() {
+            let div = document.getElementById("displayheretoo");
+
+            if (div.style.display == 'block') {
+                div.style.display = "none";
+
+            }
+
+            else {
+                div.style.display = 'block';
+                div.innerHTML = `
+        <h2>Odd/Even Checker</h2>
+        <p>Enter a number to check if it's odd or even.</p>
+        <input class = "inputstyle" type = "number" id="usernumber">
+        <button class ="check-btn" onclick ="checkoddeven()">Check</button>
+        <p id="result"></p> 
+      `;
+            }
+        }
+
+
+        function checkoddeven() {
+            let num = document.getElementById('usernumber').value;
+            let result = document.getElementById('result');
+
+
+
+            if (num % 2 == 0) {
+                result.innerHTML = `${num} is an even number`;
+            }
+
+            else {
+                result.innerHTML = `${num} is an odd number`;
+
+            }
+
+            if (num === "") {
+                result.innerHTML = "";
+                return;
+            }
+        }
+
+
+        function fizz() {
+            let div = document.getElementById("displayheretoo");
+            if (div.style.display == 'block') {
+                div.style.display = 'none'
+            }
+            else {
+                div.style.display = "block";
+                div.innerHTML = `<h2>FizzBuzz</h2>
+                <p class="">Fizzbuzz is a classic programming challenge often used to practice loops and conditionals.</p>
+                <input class = "inputstyle" type = "number" id="usernumber1">
+                <button class ="check-btn" onclick ="fizzbuzz()">Check</button>
+                <p id="myresult"></p> 
+                `;
+            }
+        }
+
+        function fizzbuzz() {
+            let num = document.getElementById('usernumber1').value;
+            let myresult = document.getElementById('myresult');
+
+            // for (let num = 1; num <= 100; num++){
+            if (num % 3 === 0 && num % 5 === 0) {
+                myresult.innerHTML += `FizzBuzz <br>`;
+            }
+
+            else if (num % 3 == 0) {
+                myresult.innerHTML += `Fizz <br>`;
+            }
+
+            else if (num % 5 == 0) {
+                myresult.innerHTML += `Buzz <br>`;
+            }
+        }
+
+
+        function grades() {
+            let div = document.getElementById("displayheretoo");
+
+            if (div.style.display == 'block') {
+                div.style.display = 'none'
+            }
+
+            else {
+                div.style.display = 'block';
+                div.innerHTML = `<h2>Grades</h2>
+            <p>Input your Score to check your grade!</p>
+            <input class = "inputstyle" type = "number" id="userscore">
+            <button class ="check-btn" onclick ="checkscore()">Check</button>
+            <p id="grades"></p>`
+            }
+        }
+
+        function checkscore() {
+            let score = document.getElementById('userscore').value;
+            let grades = document.getElementById('grades');
+
+            if (score >= 70 && score <= 100) {
+                grades.innerHTML = 'A';
+            }
+
+            else if (score >= 60 && score < 70) {
+                grades.innerHTML = 'B';
+            }
+
+            else if (score >= 50 && score < 60) {
+                grades.innerHTML = 'C'
+            }
+
+            else if (score >= 40 && score < 50) {
+                grades.innerHTML = 'D'
+            }
+
+            else if (score >= 0 && score < 40) {
+                grades.innerHTML = 'F'
+            }
+
+            else {
+                grades.innerHTML = 'Invalid Input'
+            }
+        }
+
+
+        function loop() {
+            let div = document.getElementById("displayheretoo");
+
+            if (div.style.display == 'block') {
+                div.style.display = 'none'
+            }
+
+            else {
+                div.style.display = 'block';
+                div.innerHTML = `<h2>Loop</h2>
+            <p>Click the button to show odd, even, fizz, buzz and fizzbuzz numbers!</p>
+             <button class ="check-btn" onclick ="clickme()">clickme</button>
+            <p id = "showresult"></p>
+            `
+            }
+        }
+
+        function clickme() {
+            for (let numb = 1; numb <= 100; numb++) {
+
+                if (numb % 2 == 1) {
+                    document.getElementById('showresult').innerHTML += `<p> ${numb} is an odd number</p>`
+                }
+
+                else if (numb % 2 == 0) {
+                    document.getElementById('showresult').innerHTML += `<p> ${numb} is an even number</p>`
+                }
+
+                if (numb % 3 == 0) {
+                    document.getElementById('showresult').innerHTML += `<p> ${numb} is Fizz.</p>`
+                }
+
+                else if (numb % 5 == 0) {
+                    document.getElementById('showresult').innerHTML += `<p> ${numb} is Buzz</p>`
+                }
+            }
+        }
+
+        function calculator() {
+            let div = document.getElementById("displayheretoo");
+
+            if (div.style.display == 'block') {
+                div.style.display = 'none'
+            }
+
+            else {
+                div.style.display = 'block';
+                div.innerHTML = `<h2>Calculator</h2>
+                <input type="number" id="num1">
+                <input type="number" id="num2">
+
+                <select id="operation">
+                 <option value="+">Add</option>
+                 <option value="-">Subtract</option>
+                 <option value="*">Multiply</option>
+                 <option value="/">Divide</option>
+                </select>
+
+                <button class ="check-btn" onclick ="showcalc()">Calculator</button>
+                 <div id="calculate"></div>
+                `
+            }
+        }
+
+        function showcalc() {
+            let num1 = Number(document.getElementById('num1').value);
+            let num2 = Number(document.getElementById('num2').value);
+            let operation = document.getElementById('operation').value;
+            let result = document.getElementById('calculate');
+            let calculate = ''
+
+
+            if(isNaN(num1) || isNaN(num2)){
+                result.innerHTML = "Please enter valid numbers."
+                return;
+            }
+
+            let output;
+            if(operation == '+') output = num1 + num2;
+            else if(operation == '-') output = num1 - num2;
+            else if(operation == '*') output = num1 * num2;
+            else if(operation == '/') {
+                if(num2 == 0){
+                    output = 'cannot divide by zero';
+                }
+
+                else{
+                    output = num1 / num2;
+                }
+            }
+
+            result.innerHTML = `${output}`;
+        }
+
+
+
+
+        function temperatureconverter() {
+            let div = document.getElementById("displayheretoo");
+
+            if (div.style.display == 'block') {
+                div.style.display = 'none'
+            }
+
+            else {
+                div.style.display = 'block';
+                div.innerHTML = `<h2>Temperature Converter</h2>
+                <input type="number" id="numbe">
+                <select id="fromconversion">
+                 <option value="C">Celsius</option>
+                 <option value="F">Fanhrenheit</option>
+                 <option value="K">Kelvin</option>
+                </select>
+
+                <select id="toconversion">
+                 <option value="K">Kelvin</option>
+                 <option value="F">Fahrenheit</option>
+                 <option value="C">Celsius</option>
+                </select>
+
+                 <button class ="check-btn" onclick ="convertme()">Convert</button>
+                 <div id="convertme"></div>
+
+                `
+            }
+        }
+
+        function convertme() {
+            let number = Number (document.getElementById('numbe').value);
+            let fromconversion = document.getElementById('fromconversion').value;
+            let toconversion = document.getElementById('toconversion').value;
+            let output = document.getElementById('convertme')
+            let result;
+
+            if (fromconversion == 'C' && toconversion == 'F') {
+                result = (number * 9/5) + 32;
+            }
+
+            else if(fromconversion == 'C' && toconversion == 'K'){
+                result = number + 273.15;
+            }
+
+            else if(fromconversion == 'F' && toconversion == 'C'){
+                result = (number - 32) * 5/9;
+            }
+
+            else if(fromconversion == 'F' && toconversion == 'K'){
+                result = (number - 32) * 5/9;
+            }
+
+            else if(fromconversion == 'K' && toconversion == 'C'){
+                result = (number - 273.15);
+            }
+
+            else if(fromconversion == 'K' && toconversion == 'F'){
+                result = (number - 273.15) * 9/5 * 32;
+            }
+
+            
+            output.innerHTML =  `${result.toFixed(2)} °${to}`;
+}
+        
+        function palindromechecker() {
+            let div = document.getElementById("displayheretoo");
+
+            if (div.style.display == 'block') {
+                div.style.display = 'none'
+            }
+
+            else {
+                div.style.display = 'block';
+                div.innerHTML = `<h2>Palindrome Checker</h2>`
+            }
+        }
+
+         function typingspeedtest() {
+            let div = document.getElementById("displayheretoo");
+
+            if (div.style.display == 'block') {
+                div.style.display = 'none'
+            }
+
+            else {
+                div.style.display = 'block';
+                div.innerHTML = `<h2>Typing Speed Test</h2>`
+            }
+        }
+
+         function simplequizgame() {
+            let div = document.getElementById("displayheretoo");
+
+            if (div.style.display == 'block') {
+                div.style.display = 'none'
+            }
+
+            else {
+                div.style.display = 'block';
+                div.innerHTML = `<h2>Simple Quiz Game</h2>`
+            }
+        }
+        
+
+        function lights() {
+            let div = document.getElementById("displayheretoo");
+
+            if (div.style.display == 'block') {
+                div.style.display = 'none'
+            }
+
+            else {
+                div.style.display = 'block';
+                div.innerHTML = `<h2>lights</h2>`
+            }
+        }
+
+        function theme() {
+            let div = document.getElementById("displayheretoo");
+
+            if (div.style.display == 'block') {
+                div.style.display = 'none'
+            }
+
+            else {
+                div.style.display = 'block';
+                div.innerHTML = `<h2>theme</h2>`
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>

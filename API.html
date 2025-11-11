@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    #myScreen{
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .products{
+      width: 200px;
+      border: 1px solid;
+      height: fit-content;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<button onclick="clickMe()">Click me</button>
+<div id="myScreen"></div>
+
+<script>
+  // API (Application Programming Interface)
+  // An API allows you to get or send data to a server. You can use JavaScript's fetch function to interact with APIs. API is the intermediary between the client and the server
+
+  // ways to fetch from api
+  // async/await
+  // async must always return a promise
+  // await must always be used with async function
+  // await will tell javascript to wait until the data is fetched before returning something
+  // (then)
+
+  let url = "https://fakestoreapi.com/products"
+  const clickMe = async () => {
+    let myScreen = document.getElementById("myScreen");
+    let response = await fetch(url)
+    console.log(response)
+
+    let products = await response.json()
+    console.log(products)
+
+    for(let p = 0; p < products.length; p++){
+      myScreen.innerHTML += `<div class="products">
+        <p>${products[p].title}</p>
+        <img src="${products[p].image}" alt="" height="150">
+        <p>${products[p].price}</p>
+      </div>`
+    }
+  }
+</script>
+
+</body>
+</html>

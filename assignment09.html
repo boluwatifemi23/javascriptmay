@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+    <script>
+        let text = "JavaScript is fun";
+
+// 1. slice()
+console.log(text.slice(0, 10)); 
+
+// 2. substring()
+console.log(text.substring(0, 10));
+
+// 3. substr() (deprecated but still works)
+console.log(text.substr(0, 10)); 
+
+// 4. concat()
+console.log(text.concat(" and powerful")); 
+
+// 5. split()
+console.log(text.split(" ")); 
+
+// 6. match()
+console.log(text.match(/fun/));
+
+// 7. toLocaleUpperCase()
+console.log(text.toLocaleUpperCase());
+
+
+
+// ARRAYS
+let numbers = [1, 2, 3, 4, 5];
+
+// 1. slice()
+console.log(numbers.slice(1, 3));
+
+// 2. splice()
+numbers.splice(2, 1); 
+console.log(numbers); 
+
+// 3. join()
+console.log(numbers.join("-"));
+
+// 4. indexOf()
+console.log(numbers.indexOf(4));
+
+// 5. includes()
+console.log(numbers.includes(3));
+
+
+
+let sentence = "I am a student at SQI";
+let words = sentence.split(" "); // Convert the sentence into an array of words
+console.log(words); // ["I", "am", "a", "student", "at", "SQI"]
+
+// 1. slice()
+console.log(words.slice(1, 3)); // ["am", "a"]
+
+// 2. splice()
+words.splice(2, 1); // remove 1 word at index 2 ("a")
+console.log(words); // ["I", "am", "student", "at", "SQI"]
+
+// 3. join()
+console.log(words.join(" ")); // "I am student at SQI"
+
+// 4. indexOf()
+console.log(words.indexOf("at")); // 3
+
+// 5. includes()
+console.log(words.includes("student")); // true
+    </script>
+</body>
+</html>

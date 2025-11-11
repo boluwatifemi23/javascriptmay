@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice API - DummyJSON</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    h2 {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    button {
+      display: block;
+      margin: auto;
+      padding: 10px 20px;
+      background-color: teal;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #myScreen {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .product-card {
+      width: 230px;
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 10px;
+    }
+
+    .product-title {
+      font-weight: bold;
+      font-size: 15px;
+      margin-bottom: 5px;
+    }
+
+    .product-price {
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Product List from DummyJSON</h2>
+  <button onclick="loadProducts()">Load Products</button>
+
+  <div id="myScreen"></div>
+
+  <script>
+    let url = "https://dummyjson.com/products";
+
+    const loadProducts = async () => {
+      let myScreen = document.getElementById("myScreen");
+      myScreen.innerHTML = "";
+
+      let response = await fetch(url);
+      let data = await response.json();
+      let products = data.products;
+
+      for (let p = 0; p < products.length; p++) {
+        myScreen.innerHTML += `
+          <div class="product-card">
+            <img src="${products[p].images[0]}" alt="Product Image">
+            <div class="product-info">
+              <div class="product-title">${products[p].title}</div>
+              <div class="product-price">$${products[p].price}</div>
+            </div>
+          </div>
+        `;
+      }
+    }
+  </script>
+
+</body>
+</html>

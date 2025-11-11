@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="text1"></h1>
+    <p id="text2"></p>
+
+
+
+
+    <script>
+        var name = prompt('your name,if you dont mind')
+        var age = prompt ('we would really like to know your age')
+        var important = prompt('would you like to be my friend?')
+        var veryimportant = prompt('I love you')  
+       
+        document.getElementById("text1").innerHTML = `Welcome, ${name} You are ${age} years old, Thank you for being my friend ${important}, ${veryimportant} I love you too`
+        
+         alert(`Welcome, ${name}! How are you? Your age is ${age} Thank you for accepting my friendship, I love you too.`)
+
+         let mood = "happy"
+         document.getElementById("text2")
+    </script>
+</body>
+</html>

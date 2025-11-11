@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+    <label for="">Columns</label>
+    <input type="number" id="columns">
+    <label for="">Rows</label>
+    <input type="number" id="rows">
+    <select name="" id="operators">
+        <option value="*">Multiply</option>
+        <option value="+">Add</option>
+        <option value="-">Subtract</option>
+        <option value="/">Divide</option>
+    </select>
+
+    <button onclick="makemeatable()">Make me a table</button>
+    <div id="myscreen"></div>
+
+    <script>
+        function makemeatable() {
+            let columns = document.getElementById('columns').value;
+            let rows = document.getElementById('rows').value;
+            let operator = document.getElementById('operators').value;
+            let myscreen = document.getElementById('myscreen')
+            myscreen.innerHTML = ''
+
+
+            let htmltable = '<table>'
+                for(let i = 1; i <= columns; i++){
+                    htmltable += `<th> ${i} Evaluation Table </th>`
+                }
+
+                for(let a = 1; a <= rows; a++){
+                    htmltable += '<tr>'
+                        for(let b = 1; b<= columns; b++){
+                            let result = eval(`${b} ${operator} ${a}`)
+                            htmltable += `<td> ${b} ${operator} ${a} = ${result}</td>`
+                        }
+
+                     htmltable += '</tr>'   
+                }
+
+                htmltable += '</table>'
+                myscreen.innerHTML = htmltable
+        }
+    </script>
+</body>
+</html>

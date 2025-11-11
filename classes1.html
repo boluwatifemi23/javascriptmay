@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // class NameOfClass{
+        //     constructor(parameter){
+        //         this.property = parameter;
+        //     }
+        //     method(){
+        //         console.log(this.property);
+        //     }
+        // }
+        // let instance = new NameOfClass("valueOfParameter");
+
+        class Cake{
+            constructor(flavor){
+                this.flavor = flavor;
+            }
+            bake(){
+                console.log(`${this.flavor} takes 20 mins to bake`);
+            }
+            decorate(){
+                console.log(`${this.flavor} cake is decorated with fondant icing`);
+            }
+        }
+
+        let chocolateCake = new Cake("chocolate")
+        chocolateCake.bake()
+
+        let vanillaCake = new Cake("vanilla")
+        vanillaCake.bake()
+        vanillaCake.decorate()
+
+        class Car{
+            constructor(name, nameOfCar, year, model){
+                this.name = name;
+                this.nameOfCar = nameOfCar
+                this.year = year;
+                this.model = model
+            }
+            drive(){
+                console.log(`${this.name} is driving ${this.nameOfCar} ${this.year} ${this.model} on the road`);
+            }
+        }
+
+        let car1 = new Car("John", "Venza", 2015, "Toyota")
+        car1.drive()
+
+        let car2 = new Car("James", "Highlander", 2120, "Toyota")
+        car2.drive()
+
+        class Employee{
+            constructor(name, email, phoneNo){
+                this.name = name
+                this.email = email
+                this.phoneNo = phoneNo
+                this.isAdmin = false
+            }
+            staff(){
+                return `${this.name} with the email of ${this.email} and a phone number of ${this.phoneNo} is a new staff`
+            }
+        }
+        let staff1 = new Employee("Mary", "mary@gmail.com", "09013667566")
+        console.log(staff1.staff());
+    </script>
+</body>
+</html>

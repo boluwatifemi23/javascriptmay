@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="text1"></p>
+    <p id="text2"></p>
+    <p id="text3"></p>
+    <p id="text4"></p>
+    <p id="text5"></p>
+    <p id="text6"></p>
+    <p id="text7"></p>
+    <p id="text8"></p>
+
+    <script>
+        
+        let c = prompt('enter')
+        let d = prompt('enter')
+        
+        let answer = Number(c) + Number(d)
+        console.log(answer);
+        document.getElementById('text1').innerHTML += `I am ${answer} years old`
+
+        let a = prompt('enter value here')
+        let b = prompt('enter value here')
+        let ans = Number(a) - Number(b)
+        console.log(ans);
+        document.getElementById('text2').innerHTML += `My Phone number ends with ${ans}`
+
+        let e = prompt('value for division')
+        let f = prompt('value for division')
+        let answ = Number(e) / Number(f)
+        console.log(answ);
+        document.getElementById('text3').innerHTML += `I have ${answ} meetings scheduled for tomorrow`
+
+        let g = prompt('value for multiplication')
+        let h = prompt('value for multiplication')
+        let answr = Number(g) * Number(h)
+        console.log(answr);
+        document.getElementById('text4').innerHTML += `There are ${answr} people in the class`
+        
+        let i = prompt('value for modulus')
+        let j = prompt('value for modulus')
+        let an = Number(i) % Number(j)
+        console.log(an);
+        document.getElementById('text5').innerHTML += `I have ${an} oranges remaining`
+
+        let l = prompt('value for exponential')
+        let m = prompt('value for exponential')
+        let myans = Number(l) ** Number(m)
+        console.log(myans);
+        document.getElementById('text6').innerHTML += `We had only ${myans} of us remaining at the party`
+
+        let n = prompt('value for doubleplus')
+        let myanswer = n ++
+        console.log(myanswer);
+        document.getElementById('text7').innerHTML = `My answer was ${myanswer}`
+        
+        let p = prompt('value for doubleminus')
+        let myanse = p -- 
+        console.log(myanse);
+        document.getElementById('text8').innerHTML = `This is a number ${myanse}`
+        
+        
+        
+        
+    </script>
+</body>
+</html>

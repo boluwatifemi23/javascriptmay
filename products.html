@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-8K64PF254p0k4BXB1MPp8XK7C2OSLkAH2v0J2w0zB8tZZ1VnTGpT4jdmn4RUdHT" crossorigin="anonymous" />
+</head>
+
+<body>
+  <div class="container-fluid border border-black my-4">
+    <div class="row" style="min-height: 50vh;">
+      <div class="alert alert-danger text-center" role="alert" style="display: none;" id="warningMsg">
+        Input field cannot be empty!
+      </div>
+      <div class="col-12 col-md-4 shadow-sm my-2 py-4">
+        <input type="text" class="form-control my-2" placeholder="Product Name" id="productName" />
+        <input type="text" class="form-control my-2" placeholder="Product Price" id="productPrice" />
+        <input type="text" class="form-control my-2" placeholder="Product Image" id="productImage" />
+        <input type="text" class="form-control my-2" placeholder="Quantity left" id="qtyLeft" />
+        <button class="btn btn-dark me-2 my-2" onclick="addProduct()">Add Product</button>
+        <button class="btn btn-danger me-2 my-2" onclick="deleteAllProducts()">Delete All</button>
+      </div>
+      <div class="col-12 col-md-8 my-2 py-4">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Product Name</th>
+              <th scope="col">Product Price</th>
+              <th scope="col">Product Image</th>
+              <th scope="col">Qty Left</th>
+              <th scope="col">Edit</th>
+              <th scope="col">Delete</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allProducts = [];
+
+    function addProduct() {
+      let productName = document.getElementById("productName").value;
+      let productPrice = document.getElementById("productPrice").value;
+      let productImage = document.getElementById("productImage").value;
+      let qtyLeft = document.getElementById("qtyLeft").value;
+      let warningMsg = document.getElementById("warningMsg");
+
+      if (productName.trim() == "" || productPrice.trim() == "" || productImage.trim() == "" || qtyLeft.trim() == "") {
+        warningMsg.style.display = "block";
+      } else {
+        warningMsg.style.display = "none";
+
+        let products = {
+          productName,
+          productPrice,
+          productImage,
+          qtyLeft
+        };
+
+        allProducts.push(products);
+        console.log(allProducts);
+
+        displayProducts();
+
+        document.getElementById("productName").value = "";
+        document.getElementById("productPrice").value = "";
+        document.getElementById("productImage").value = "";
+        document.getElementById("qtyLeft").value = "";
+      }
+    }
+
+    function displayProducts() {
+      let tableBody = document.getElementById("tableBody");
+
+      let htmlTable = "";
+      for (let i = 0; i < allProducts.length; i++) {
+        htmlTable += `<tr>
+          <td>${i + 1}</td>
+          <td>${allProducts[i].productName}</td>
+          <td>${allProducts[i].productPrice}</td>
+          <td><img src="${allProducts[i].productImage}" alt="" height="50"/></td>
+          <td>${allProducts[i].qtyLeft}</td>
+          <td><button class="btn btn-info my-2" onclick="editProduct(${i})">Edit</button></td>
+          <td><button class="btn btn-danger my-2" onclick="deleteProduct(${i})">Delete</button></td>
+        </tr>`;
+      }
+
+      tableBody.innerHTML = htmlTable;
+    }
+
+    function editProduct(i) {
+      let newProductName = prompt("Enter a new name", allProducts[i].productName);
+      let newProductPrice = prompt("Enter a new price", allProducts[i].productPrice);
+      let newProductImage = prompt("Enter a new image", allProducts[i].productImage);
+      let newQtyLeft = prompt("Enter a new quantity", allProducts[i].qtyLeft);
+
+      if (
+        newProductName.trim() != null ||newProductPrice.trim() != null ||newProductImage.trim() != null ||newQtyLeft.trim() != null) {
+        allProducts[i].productName = newProductName;
+        allProducts[i].productPrice = newProductPrice;
+        allProducts[i].productImage = newProductImage;
+        allProducts[i].qtyLeft = newQtyLeft;
+      }
+
+      displayProducts();
+    }
+
+    function deleteProduct(i) {
+      deleted = confirm(`Are you sure you want to delete ${allProducts[i].productName}?`);
+      if (deleted) {
+        allProducts.splice(i, 1);
+        displayProducts();
+      }
+    }
+
+    function deleteAllProducts() {
+      let deleted = confirm("Are you sure you want to delete all products?");
+      if (deleted) {
+        allProducts = [];
+        displayProducts();
+      }
+    }
+  </script>
+</body>
+
+</html>

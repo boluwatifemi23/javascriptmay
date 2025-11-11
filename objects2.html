@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+        let data = {
+            name: "Gloria",
+            age: 22,
+            course: "frontend"
+        }
+
+        console.log(data);
+        console.log(data.name);
+        data.age = 23
+        console.log(data);
+        data.school = "SQI"
+        console.log(data);
+        
+        // nested objects
+        let data2 = {
+            name: "Gloria",
+            age: 22,
+            course: "Frontend",
+            newData: {
+                friend: "Aisha",
+                user_age: 25,
+                user_course: "Cybersecurity"
+            }
+        }
+
+        console.log(data2);
+        console.log(data2.newData.friend);
+        data2.newData.user_age = 12
+        console.log(data2);
+
+        //array inside object
+        let data3 = {
+            name: "Gloria",
+            age: 22,
+            course: "frontend",
+            newData: ["Aisha", 25, "Cybersecurity"]
+        }
+
+        console.log(data3);
+        console.log(data3. newData[1]);
+        data3.newData.push("SQI")
+        console.log(data3);
+        data3.newData.unshift("apple")
+        console.log(data3);
+        data3.newData.splice(2, 2, 27, "software development")
+        console.log(data3);
+
+
+        //array of object
+        let myData = ["Gloria", 22, "frontend" ,{
+            friend: "Aisha",
+            user_age: 25,
+            user_course: "Cybersecurity"
+        }]
+
+        console.log(myData);
+        console.log(myData[3].friend);
+        myData[3].user_school = "SQI"
+        console.log(myData);
+        myData[3].user_age = 28
+        console.log(myData);
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </script>
+</body>
+</html>

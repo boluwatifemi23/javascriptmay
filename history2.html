@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Transaction History - SwiftFunds</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(-45deg, rebeccapurple, black, indigo, purple, #5e1e9c);
+      background-size: 400% 400%;
+      animation: gradientAnim 15s ease infinite;
+      color: white;
+    }
+
+    @keyframes gradientAnim {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .history-card {
+      background-color: rgba(0, 0, 0, 0.4);
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .history-card:hover {
+      transform: scale(1.02);
+    }
+
+    .history-card .row {
+      align-items: center;
+    }
+
+    .history-icon {
+      font-size: 28px;
+      margin-right: 15px;
+    }
+
+    .amount {
+      font-size: 20px;
+      font-weight: bold;
+      color: #d291ff;
+    }
+
+    .bank,
+    .date {
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .type-label {
+      font-weight: bold;
+      font-size: 16px;
+      text-transform: uppercase;
+    }
+
+    .notransaction{
+      text-align: center;
+      padding: 50px;
+      font-size: 18px;
+      color: black;
+      background-color: white;
+      border-radius: 12px;
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: 700;
+    }
+
+    .back-btn {
+      background-color: crimson;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 30px;
+      transition: background 0.3s;
+    }
+
+    .back-btn:hover {
+      background-color: rgb(200, 0, 50);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📊 Transaction History</h1>
+    </div>
+
+   <div class="notransaction" id="noTransactions">
+    No transactions yet... 
+    Start by making a deposit or Withdrawal!
+   </div>
+    <!-- <div class="history-card" id="transactionList">
+      <div class="row">
+        <div class="col-2 text-center">
+          <span class="history-icon"></span>
+        </div>
+        <div class="col-10">
+          <div class="type-label"></div>
+          <div class="amount"></div>
+          <div class="bank"></div>
+          <div class="date"></div>
+        </div>
+      </div>
+    </div> -->
+
+    <div class="text-center">
+      <a href="dashboard2.html" class="back-btn">⬅ Back to Dashboard</a>
+    </div>
+  </div>
+</body>
+</html>
+</body>
+</html>

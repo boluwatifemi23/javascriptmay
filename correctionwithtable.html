@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        table{
+            border-collapse: collapse;
+            border: 1px solid black;
+        }
+
+        th, td{
+            border: 2px solid black;
+        }
+    </style>
+</head>
+
+
+<body>
+    
+    <label for="">Columns</label>
+    <input type="number" id="columns">
+    <label for="">Rows</label>
+    <input type="number" id="rows">
+    <select name="" id="operators">
+        <option value="multiply">Multiply</option>
+        <option value="add">Add</option>
+        <option value="subtract">Subtract</option>
+        <option value="divide">Divide</option>
+    </select>
+
+    <button onclick="makemeatable()">Make me a table</button>
+    <div id="myscreen"></div>
+<!-- eval  -->
+    <script>
+        function makemeatable() {
+            let columns = document.getElementById('columns').value;
+            let rows = document.getElementById('rows').value;
+            let operator = document.getElementById('operators').value;
+            let myscreen = document.getElementById('myscreen')
+            myscreen.innerHTML = ''
+
+            if(operator == 'multiply'){
+                let htmltable = '<table>'
+                    for(let i = 1; i <= columns; i++){
+                        htmltable += `<th>${i} Multiplication table</th>`
+                    }
+
+                    for(let a = 1; a <= rows; a++){
+                        htmltable += '<tr>'
+                            for(let b = 1; b <= columns; b++){
+                                htmltable += `<td>${b} * ${a} = ${b * a}</td>`
+                            }
+
+                        htmltable += '</tr>'    
+                    }
+
+                    htmltable += '</table>'
+                    myscreen.innerHTML = htmltable
+            }
+
+            else if(operator == 'add'){
+                let htmltable = '<table>'
+                    for(let i = 1; i <= columns; i++){
+                        htmltable += `<th>${i} Addition table</th>`
+                    }
+
+                    for(let a = 1; a <= rows; a++){
+                        htmltable += '<tr>'
+                            for(let b = 1; b <= columns; b++){
+                                htmltable += `<td>${b} + ${a} = ${b + a}</td>`
+                            }
+
+                        htmltable += '</tr>'    
+                    }
+
+                    htmltable += '</table>'
+                    myscreen.innerHTML = htmltable
+            }
+
+            else if(operator == 'subtract'){
+                let htmltable = '<table>'
+                    for(let i = 1; i <= columns; i++){
+                        htmltable += `<th>${i} subtraction table</th>`
+                    }
+
+                    for(let a = 1; a <= rows; a++){
+                        htmltable += '<tr>'
+                            for(let b = 1; b <= columns; b++){
+                                htmltable += `<td>${b} - ${a} = ${b - a}</td>`
+                            }
+
+                        htmltable += '</tr>'    
+                    }
+
+                    htmltable += '</table>'
+                    myscreen.innerHTML = htmltable
+            }
+
+
+             else if(operator == 'divide'){
+                let htmltable = '<table>'
+                    for(let i = 1; i <= columns; i++){
+                        htmltable += `<th>${i} division table</th>`
+                    }
+
+                    for(let a = 1; a <= rows; a++){
+                        htmltable += '<tr>'
+                            for(let b = 1; b <= columns; b++){
+                                htmltable += `<td>${b} / ${a} = ${b / a}</td>`
+                            }
+
+                        htmltable += '</tr>'    
+                    }
+
+                    htmltable += '</table>'
+                    myscreen.innerHTML = htmltable
+            }
+        }
+    </script>

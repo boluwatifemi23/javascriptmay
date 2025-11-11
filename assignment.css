@@ -1,0 +1,17 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.background1{
+    background-image: url(https://png.pngtree.com/thumb_back/fh260/background/20230718/pngtree-e-commerce-aesthetics-mobile-friendly-shopping-carts-promotional-banners-more-image_3904563.jpg);
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+}
+
+.shop-box{
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.1);
+}

@@ -1,0 +1,24 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-image: url(mediafile/backgroundimg.png);
+    height: 100vh;
+    background-position: center;
+    background-size: cover;
+}
+
+.flexit{
+    display: flex;
+    justify-content: center;  
+    align-items: center;
+    gap: 10px;
+}
+
+.resulttoo{
+   background-color: rgb(252,194,10);
+   
+}

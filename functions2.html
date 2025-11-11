@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+    <!-- a function that returns a value(parametized fuction) -->
+    <!-- return is a key word that is used inside a function to send a value back to where the function is called, then return will end the block of code in a function -->
+     
+
+    <script>
+        function greeting(){
+            console.log("Good afternoon Aisha");
+            
+        }
+
+        greeting()
+
+        function introduce(name, school) {
+            console.log(`My name is ${name} and I attend ${school}`);
+            
+        }
+
+        introduce("Aisha", "SQI")
+        introduce("Gloria", "SQI")
+
+
+        function add(a,b){
+            console.log(a + b);
+            
+        }
+
+        add(3,5)
+
+        function subtract(c,d) {
+           console.log("good morning");
+            
+           return c - d
+           console.log('hello');
+           
+        }
+
+        console.log(subtract(5,2));
+        console.log("hello world");
+   
+        function car(name, model, year){
+            return `${name} ${model} ${year} is my dream car.`
+        }
+
+        console.log(car("Mercedez Benz", "G-Wagon", "2025"));
+        console.log(car("Tesla", "Cyber truck", "2025"));
+
+        // foreach() => callback function
+        // a callback function that is passed as an argument insidide another function
+        // map
+        // filter
+
+
+        let numbers = [4,2,9,6,1,8,5,0]
+        //console.log(numbers.sort());
+
+        console.log(numbers);
+        //for(numbers = 0; numbers <= 10; numbers++){
+        // console.log(`${numbers[i]}`);
+        // }
+
+        numbers.forEach(function(number, index, allnumbers){
+            console.log(`${number} is at the index of ${index}`);
+            console.log(allnumbers);   
+        })
+
+        let colors = ["red", "blue", "green", "yellow", "purple"]
+        colors.foreach(function(color){
+            console.log(color);
+            
+        })
+        
+        for(let i = 0; i < colors.length; i++)
+        {
+            console.log(`${colors[i]}`);
+            
+        }
+    </script>
+</body>
+</html>

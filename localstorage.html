@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+        //to save item - localStorage.setItem("Key", value)
+        //to get item - localStorage.getItem("Key")
+        //to remove item - localStorage.removeItem("key")
+        //to clear all items - localStorage.clear()
+        
+        //to convert javascript array or object to json string - JSON.stringify()
+        // to convert json string to javascript array or object - JSON.parse()
+
+        let car = "Venza"
+        localStorage.setItem("nameofcar", car)
+        let mycar = localStorage.getItem("nameofcar")
+        console.log(mycar);
+        
+        localStorage.setItem("number",24)
+        let number = localStorage.getItem("number")
+        console.log(number);
+        localStorage.removeItem("number")
+
+        let jsArray = ["biro", "pencil", "eraser"];
+        let jsonStrArray = JSON.stringify(jsArray)
+        localStorage.setItem("myjsarray", jsonStrArray)
+        let savedArray = localStorage.getItem("myjsarray")
+        console.log(savedArray);
+        console.log(typeof(savedArray)); //string
+        let convertedArray = JSON.parse(savedArray)
+        console.log(convertedArray);
+        console.log(typeof(convertedArray));
+
+        let jsObject = {
+            name: "John",
+            age: 30
+        }
+        let jsonStrObject = JSON.stringify(jsObject)
+        localStorage.setItem("jsObject" , jsonStrObject)
+
+        // localStorage.clear()
+
+        // classification of operators based on operand
+        // unary operators
+
+        let a = 5
+        console.log(-a);
+
+        // binary operators
+        console.log(4 + 5);
+
+        // ternary operators
+        // condition ? valueIfTrue : valueIfFalse
+
+        let age = 18
+        if(age >= 18){
+            console.log("You can vote");
+        }
+
+        else if(age >= 10){
+            console.log("You can Drive");
+        }
+
+        else{
+            console.log("You cannot vote");
+        }
+
+        age >=18 ? console.log("You can vote") : console.log("You cannot vote");
+
+        age >= 18 ? console.log("You can vote") : age >= 10 ? console.log("You can drive") :
+        console.log("You cannot drive");
+        
+    </script>
+</body>
+</html>

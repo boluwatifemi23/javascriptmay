@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="name">Hello</h1>
+    <p id="school"></p>
+    <p id="message"></p>
+    <p id="nationality"></p>
+    <p id="married"></p>
+
+
+   
+    
+
+    <script>
+        let username = prompt('Enter your name')
+        console.log(username);
+        document.getElementById('name').innerHTML = username
+
+        let school = prompt('Enter your school name')
+        console.log(school)
+        document.getElementById('school').innerHTML = school
+
+        document.getElementById('message').innerHTML = 'Hello World'
+
+        var nationality = prompt('Your Country')
+        console.log(nationality);
+        document.getElementById('nationality').innerHTML = nationality
+
+        var married = prompt('Marital Status')
+        console.log(married);
+        document.getElementById('married').innerHTML += married <br>
+
+        // concatenation
+        console.log('My name is ' + username + ' i attend' + school + 'I am from ' + nationality+ 'I am ' + married);
+
+        console.log('My name is ' , username , ' i attend' , school , 'I am from ' , nationality, 'I am ' , married);
+
+        // template literals `${}`
+        console.log(`My name is  ${username} i attend ${school} I am from ${nationality} I am ${married}`);
+        document.getElementById('message').innerHTML += `My name is  ${username} i attend ${school} I am from ${nationality} I am ${married}`
+        
+        
+        
+        
+        let deleted = confirm('are you sure?')
+        console.log(deleted)
+
+        let num = 20
+        console.log(num);
+        console.log(typeof(num))
+
+        let value = "20"
+        console.log(value);
+        console.log(typeof(value))
+
+        let values = (20+20)
+        console.log(values);
+
+        
+    </script>
+
+</body>
+</html>

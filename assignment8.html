@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="assignment8.css">
+</head>
+<body>
+    <div class="flexme">
+        <div class="flexme2">
+            <p>Columns</p>
+            <input type="number"  id="columns">
+        </div>
+
+        <div class="flexme2">
+            <p>Rows</p>
+            <input type="number"  id="rows">
+        </div>
+
+        <div class="flexme2">
+            <p>Evaluation</p>
+             <select name="" id="evaluation">
+                <option value="">Addition</option>
+                <option>Subtraction</option>
+                <option>Division</option>
+                <option>Multiplication</option>
+            </select>
+        </div>
+
+        <button class="mmat" onclick="generatetable()">make me a table</button>
+    </div>
+
+    <div class="border"></div>
+
+    <script>
+        function generatetable() {
+            let columns = parseInt(document.getElementById('columns').value);
+            let rows = parseInt(document.getElementById('rows').value);
+            let evaluation = document.getElementById('evaluation').value;
+            let table = document.querySelector('.border')
+
+            for(let i = 1; i <= rows; i++){
+            // let table = document.getElementById('border');
+            table.innerHTML += `Table for ${i}`;
+
+            for(let a = 1; a <= columns; a++){
+                let result;
+            }
+            }
+
+            if(evaluation === '+'){
+                result = i + a;
+            }
+
+            else if(evaluation === '-'){
+                 result = i - a;
+            }
+
+            else if(evaluation === '*'){
+                result = i*a
+            }
+
+             else if(evaluation === '/'){
+               result = i/a
+            }
+
+            else{
+                result = 'Invalid Operation'
+            }
+
+            table.innerHTML += `<p> ${i} ${evaluation} ${a} = ${result}</p>`
+        }
+    </script>
+</body>
+</html>
+

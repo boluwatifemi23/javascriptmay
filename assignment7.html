@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="assignment7.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exile&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poetsen+One&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Acme&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-md nav2">
+      <a class="navbar-brand branded" href="#">OopsCall!</a>
+      <ul>
+        <a class="orderedlist" href="">
+          <li class="orderedlist1">Home</li>
+          <li class="orderedlist1">Features</li>
+          <li class="orderedlist1">About</li>
+          <li class="orderedlist1">Contact</li>
+        </a>
+
+      </ul>
+    </div>
+  </nav>
+  <section class="herosection">
+    <h1 id="title">LIGHT ON!</h1>
+    <div id="background">
+
+      <div id="background1"></div>
+      <div id="background2"></div>
+    </div>
+
+
+    <button class="animated-button" onclick="changebackground()">
+      <svg viewBox="0 0 24 24" class="arr-2" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z">
+        </path>
+      </svg>
+      <span class="text">Change background</span>
+      <span class="circle"></span>
+      <svg viewBox="0 0 24 24" class="arr-1" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z">
+        </path>
+      </svg>
+    </button>
+
+
+
+    <button>
+      <span>Learn More</span>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 74 74" height="34" width="34">
+        <circle stroke-width="3" stroke="black" r="35.5" cy="37" cx="37"></circle>
+        <path fill="black"
+          d="M25 35.5C24.1716 35.5 23.5 36.1716 23.5 37C23.5 37.8284 24.1716 38.5 25 38.5V35.5ZM49.0607 38.0607C49.6464 37.4749 49.6464 36.5251 49.0607 35.9393L39.5147 26.3934C38.9289 25.8076 37.9792 25.8076 37.3934 26.3934C36.8076 26.9792 36.8076 27.9289 37.3934 28.5147L45.8787 37L37.3934 45.4853C36.8076 46.0711 36.8076 47.0208 37.3934 47.6066C37.9792 48.1924 38.9289 48.1924 39.5147 47.6066L49.0607 38.0607ZM25 38.5L48 38.5V35.5L25 35.5V38.5Z">
+        </path>
+      </svg>
+    </button>
+
+  </section>
+
+  <section>
+    <div class="div4">
+      <div class="div4ab">
+      <img src="mediafile/relieved look.png" alt=""></div>
+      <div class="div4a">
+        <div><p>What is <a href="">Oopscall!</a>?</p></div>
+        <div><p>OopsCall is your smartest assisstant that helps you manage mistaken calls and communication regrets. Whether it's a late-night dial or a call you didn't mean to make, Oopscall has your back with auto-apology texts, flagging tools, and privacy-first features.</p></div>
+      </div>
+
+
+    </div>
+  </section>
+
+
+  <section>
+    <div class="features-container">
+
+      <div class="book">
+        <p class="oops">OopsCall helps you avoid regrets!</p>
+        <div class="cover">
+          <p class="you">Hover to Discover!</p>
+        </div>
+      </div>
+
+      <div class="book">
+        <p class="oops">Filter Mistake Calls</p>
+        <div class="cover">
+          <p class="you">Smart Dial Blocker!</p>
+        </div>
+      </div>
+
+      <div class="book">
+        <p class="oops">Auto-Apology Message</p>
+        <div class="cover">
+          <p class="you">Sends Kindly Texts</p>
+        </div>
+      </div>
+
+      <div class="book">
+        <p class="oops">Switch Light and Dark</p>
+        <div class="cover">
+          <p class="you">Mood Aware Design!</p>
+        </div>
+      </div>
+
+      <div class="book">
+        <p class="oops">Your Privacy, Always</p>
+        <div class="cover">
+          <p class="you">You Control It!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <script>
+    let background1 = document.getElementById('background1')
+    let background2 = document.getElementById('background2')
+    background1.style.display = 'none'
+    let title = document.getElementById('title')
+
+
+    background1.style.display = 'none';
+    background2.style.display = 'block'
+    title.innerHTML = 'LIGHT ON!'
+
+    function changebackground() {
+      if (background1.style.display == 'none') {
+        background1.style.display = 'block'
+        background2.style.display = 'none'
+        title.innerHTML = 'LIGHT OFF!'
+      }
+
+      else {
+        background1.style.display = 'none'
+        background2.style.display = 'block'
+        title.innerHTML = 'LIGHT ON!'
+      }
+    }
+  </script>
+</body>
+
+</html>

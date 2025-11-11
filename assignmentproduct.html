@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Novel Manager</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background-image: linear-gradient(-225deg, #7742B2 0%, #F180FF 52%, #FD8BD9 100%);
+      height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .app-container {
+      margin: auto;
+      padding: 30px;
+      background: black;
+      border-radius: 15px;
+      box-shadow: 0 0 4px 10px blueviolet;
+    }
+
+    .form-section {
+      background-color: #e3f2fd;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+    }
+
+    .form-control {
+      border-radius: 10px;
+    }
+
+    .btn {
+      border-radius: 10px;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .btn:hover {
+      transform: scale(1.03);
+    }
+
+    .table th, .table td {
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    .alert {
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container my-5">
+  <div class="app-container">
+    <h2 class="text-center text-primary mb-4"> Novel App</h2>
+
+    <div class="alert alert-danger text-center" id="warningMsg" style="display: none;">
+      All input fields are required!
+    </div>
+
+    <div class="form-section">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <input type="text" class="form-control" placeholder="Book Name" id="bookName" />
+        </div>
+        <div class="col-md-4">
+          <input type="text" class="form-control" placeholder=" Author" id="author" />
+        </div>
+        <div class="col-md-4">
+          <input type="number" class="form-control" placeholder="Year" id="year" />
+        </div>
+        <div class="col-md-6 d-grid">
+          <button class="btn btn-primary" onclick="addBook()"> Add Book</button>
+        </div>
+        <div class="col-md-6 d-grid">
+          <button class="btn btn-outline-danger" onclick="deleteAllBooks()">Delete All</button>
+        </div>
+      </div>
+    </div>
+
+    <table class="table table-bordered table-hover">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>Book Name</th>
+          <th>Author</th>
+          <th>Year</th>
+          <th>Edit</th>
+          <th>Delete</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+    
+  </div>
+</div>
+
+<script>
+  let allBooks = JSON.parse(localStorage.getItem("books")) || [];
+
+  displayBooks();
+
+  function addBook() {
+    let bookName = document.getElementById("bookName").value.trim();
+    let author = document.getElementById("author").value.trim();
+    let year = document.getElementById("year").value.trim();
+    let warningMsg = document.getElementById("warningMsg");
+
+    if (!bookName || !author || !year) {
+      warningMsg.style.display = "block";
+      return;
+    }
+
+    warningMsg.style.display = "none";
+
+    let book = { bookName, author, year };
+    allBooks.push(book);
+    localStorage.setItem("books", JSON.stringify(allBooks));
+    displayBooks();
+
+    document.getElementById("bookName").value = "";
+    document.getElementById("author").value = "";
+    document.getElementById("year").value = "";
+  }
+
+  function displayBooks() {
+    let tableBody = document.getElementById("tableBody");
+    let html = "";
+
+    for (let i = 0; i < allBooks.length; i++) {
+      html += `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${allBooks[i].bookName}</td>
+          <td>${allBooks[i].author}</td>
+          <td>${allBooks[i].year}</td>
+          <td><button class="btn btn-info btn-sm" onclick="editBook(${i})">Edit</button></td>
+          <td><button class="btn btn-danger btn-sm" onclick="deleteBook(${i})">Delete</button></td>
+        </tr>
+      `;
+    }
+
+    tableBody.innerHTML = html;
+  }
+
+  function editBook(i) {
+    let newBookName = prompt("Enter new book name", allBooks[i].bookName);
+    let newAuthor = prompt("Enter new author", allBooks[i].author);
+    let newYear = prompt("Enter new year", allBooks[i].year);
+
+    if (newBookName || newAuthor || newYear) {
+      allBooks[i].bookName = newBookName.trim();
+      allBooks[i].author = newAuthor.trim();
+      allBooks[i].year = newYear.trim();
+      localStorage.setItem("books", JSON.stringify(allBooks));
+      displayBooks();
+    }
+  }
+
+  function deleteBook(i) {
+    let confirmDelete = confirm(`Are you sure you want to delete ${allBooks[i].bookName}?`);
+    if (confirmDelete) {
+      allBooks.splice(i, 1);
+      localStorage.setItem("books", JSON.stringify(allBooks));
+      displayBooks();
+    }
+  }
+
+  function deleteAllBooks() {
+    if (allBooks.length === 0) {
+      alert("Please add a valid book first.");
+      return;
+    }
+
+    let confirmDelete = confirm("Are you sure you want to delete all books?");
+    if (confirmDelete) {
+      allBooks = [];
+      localStorage.removeItem("books");
+      displayBooks();
+    }
+  }
+
+</script>
+
+</body>
+</html>

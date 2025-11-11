@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <p id="output"></p>
+    <p id="result"></p>
+    <p id="resultss"></p>
+    <p id="result1"></p>
+    <!-- <h1>Hello</h1> -->
+
+    <script>
+
+        //variables
+        // alert("welcome back")
+        let name = "Gloria"
+        name = "Hello"
+        console.log(name);
+
+        const color = "blue"
+        console.log(color);
+        // const values cannot be changed
+
+        let username = "bolu";  //string
+        let score = 100;  //Number
+        let isOnline = true;  //Boolean
+        let topic; //Undefined
+        let response = null;   //Null   
+        
+        console.log(username);
+        console.log(score);
+        console.log(isOnline);
+        console.log(topic);
+        console.log(response);
+
+        let school = "Geedystar College"
+        const mycourse = "Pharmacology"
+        let isstudent = true
+        
+        console.log(school);
+        console.log(mycourse);
+        console.log(isstudent);
+        
+
+        //string
+        let city = "oshogbo"
+        let message = "Welcome"
+
+        let fullname = `Gloria is in ${city} at the moment and you are ${message}`
+        console.log(fullname);
+        document.getElementById("output").innerHTML = `Gloria is in ${city} at the moment and you are ${message}`
+
+        //arithmetic operators
+
+        let a = 10
+        let b = 3
+        let sum = a + b;
+        console.log(sum);
+
+
+        //javascript comparison operators 
+        // comparison operators table
+        // == equal to
+        // === strictly equal to
+        // != not equal 
+        // !== srtictly equal to
+        // > greater than
+        // < less than 
+        // >= greater than or equal to
+        // <= less than or equal
+
+        // javascript conditional statements
+        // if(condition)
+        // code runs if condition is true
+
+        let age = 50
+
+        if(age >= 50){
+            document.getElementById("result").innerHTML = "you passed" 
+            console.log(age);
+             
+        }
+
+        else{
+           document.getElementById("result").innerHTML = "you passed"
+        }
+
+        
+
+        // if else statement
+        // if (condition){
+        // true}
+        // else{false}
+
+        // else if
+        // (score >= 50)
+        // used when checking multiple conditions
+
+        let result = 65;
+
+        if(result >= 70){
+            document.getElementById("resultss").innerHTML = "Excellent"
+        }
+
+        else if(result >= 50){
+            document.getElementById("resultss").innerHTML = "Good"
+        }
+
+        else{
+            document.getElementById("resultss").innerHTML = "fail"
+        }
+
+
+        // class work
+        let temp = 30
+
+        if (temp > 35){
+            document.getElementById("result1").innerHTML = "hot"
+        }
+
+
+        else if(temp >= 25){
+            document.getElementById("result1").innerHTML = "warm"
+        }
+
+        else(
+            document.getElementById("result1").innerHTML = "cool"
+        )
+
+        let ages = 40
+
+        if(ages >= 40 && ages <= 40){
+            document.getElementById("result2").innerHTML = "underage"
+        }
+
+        // else if(ages >= )
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </script>
+</body>
+</html>

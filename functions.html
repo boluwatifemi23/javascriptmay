@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <p id="myscreen"></p>
+    <button onclick="course()">Click here</button>
+    <!-- functions are a block of code that is designed to perform a specific task, the code is executed when something invokes/calls the function.
+     
+    there are 2 types of functions
+     1. parametized function
+     2. non-parametized function 
+     
+     three ways you can call a function
+     a. direct call
+     b. using event listener
+     c. callback function.-->
+
+     <script>
+        // function name(){
+
+        // non-parametized function}
+
+        // name() directcall
+
+        function greetings() {
+            console.log('Hello World');
+            document.getElementById('myscreen').innerHTML = 'Good morning everyone'
+        }
+
+        greetings()
+
+        function introduce() {
+            let myName = prompt('Enter you name')
+            console.log(`My name is ${myName}`);
+            document.getElementById('myscreen').innerHTML += `My name is ${myName}`
+        }
+        introduce()
+
+        function school(){
+            console.log('The name of my school is SQI college of ICT');
+            document.getElementById('myscreen').innerHTML += `The name of my school is SQI college of ICT`  
+        }
+
+        school()
+
+        function course(){
+            console.log('I am studying software engineering at SQI');
+        }
+
+        
+     </script>
+</body>
+</html>

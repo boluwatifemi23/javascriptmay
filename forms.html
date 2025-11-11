@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Forms</h1>
+    <!-- <p style="display: none;" id="warning">Please enter all fields!</p> -->
+     <p id="warning"></p>
+    <input type="text" placeholder="Fullname" id="fullname"><br>
+    <!-- <p style="display: none;">Please enter your fullname</p> -->
+    <input type="email" placeholder="Email" id="email"><br>
+    <input type="password" placeholder="Password" id="password"><br>
+    <button onclick="submit()">Submit</button>
+    <div id="myScreen"></div>
+    <!-- <p id="text1"></p> -->
+
+    <script>
+        // function submit(){
+        //     let fullname = document.getElementById('fullname').value
+        //     let email = document.getElementById('email').value
+        //     let password = document.getElementById('password').value
+            
+
+        //     if (fullname == '' || email == '' || password == '') {
+        //         // alert('please fill in all fields')
+        //         warning.style.display = 'block'
+        //         warning.style.color = 'red'
+        //         warning.style.fontSize = '10px'
+        //     }
+
+        //     else{
+        //         warning.style.display = 'none'
+        //         console.log(fullname, email, password);
+        //         document.getElementById('text1').innerHTML = `Hello, My name is ${fullname}, My email is ${email}`
+        //         document.getElementById('fullname').value = ''
+        //         document.getElementById('email').value = ''
+        //         document.getElementById('password').value = ''
+        //   first method 
+        //     }
+function submit(){
+            let fullname = document.getElementById('fullname').value
+            let email = document.getElementById('email').value
+            let password = document.getElementById('password').value
+            let warning = document.getElementById('warning')
+            let myScreen = document.getElementById('myScreen')
+            
+
+            if (!fullname  ||!email || !password) {
+                // alert('please fill in all fields')
+                warning.innerHTML = 'Please fill in all fields!'
+                warning.style.color = 'red'
+                warning.style.fontSize = '15px'
+            }
+
+            else{
+                warning.innerHTML = ''
+                console.log(fullname, email, password);
+                myScreen.innerHTML = `Hello, My name is ${fullname}, My email is ${email}, my password is ${password}`
+                document.getElementById('fullname').value = ''
+                document.getElementById('email').value = ''
+                document.getElementById('password').value = ''
+
+            }
+
+        //   second method
+            
+        }
+
+        // email and password
+        // use it to form a sentence and display it on the screen
+    </script>
+</body>
+</html>

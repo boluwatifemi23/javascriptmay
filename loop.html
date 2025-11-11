@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- three categories of loop
+    1. forloop
+    2. whileloop
+    3. dowhileloop -->
+    <!-- numbers from23-35 -->
+    <div id="text1"></div>
+
+
+    <script>
+        // for(initialization; condition; increment/decrement){
+        //     code to execute
+        // }
+
+        for (let number = 1; number <= 10; number++) {
+            console.log(` ${number}`);
+
+        }
+
+        for (let index = 1; index <= 10; index++) {
+            console.log(`Hello World ${index}`);
+            document.getElementById('text1').innerHTML += '<p>Hello World </p>'
+        }
+
+        for (let a = 10; a >= 1; a--) {
+            console.log(`${a}`);
+
+        }
+
+        for (let num = 23; num <= 35; num++) {
+            console.log(`${num}`);
+            if (num >= 28) {
+                console.log(`I have ${num} houses`);
+            }
+
+            else {
+                console.log(`I have ${num} cars`);
+
+            }
+
+        }
+
+        for (let i = 1; i <= 15; i += 5) {
+            console.log(`${i}`);
+
+        }
+
+        for (let b = 20; b >= 1; b -= 2) {
+            console.log(`${b} schools`);
+
+        }
+
+        for (let numb = 1; numb <= 100; numb++) {
+            console.log(`${numb}`);
+
+            if (numb % 2 == 1) {
+                console.log(`${numb} is odd number`);
+                document.getElementById('text1').innerHTML += `<p> ${numb} is an odd number</p>`
+
+            }
+
+            else {
+                console.log(`${numb} is even number`);
+                document.getElementById('text1').innerHTML += `<p> ${numb} is an even number</p>`
+            }
+
+        }
+
+        for (let bottles = 99; bottles >= 0; bottles--) {
+            if (bottles > 1)
+                document.getElementById('text1').innerHTML += `<p> ${bottles} bottles of beer on the wall, ${bottles} bottles of beer </p>
+                <p> Take one down and pass it around, ${bottles - 1} bottles of beer on the wall
+            `   
+            else if (bottles == 1){
+                document.getElementById('text1').innerHTML += `
+                    <p>${bottles} bottle of beer on the wall, 1 bottle of beer.</p>
+                    <p>Take one down and pass it around, no more bottles of beer on the wall.</p>
+                `
+            }
+
+            else {
+                document.getElementById('text1').innerHTML += `<p> No more bottles of beer on the wall, no more bottles of beer </p>
+                <p>Go to the store and buy some more, 99 bottles of beer on the wall.</p>
+                `
+            }
+        }
+
+        
+
+
+    </script>
+</body>
+
+</html>

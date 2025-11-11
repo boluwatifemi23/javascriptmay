@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="myscreen"></div>
+
+    <script>
+        for(let i = 1; i <= 5; i ++){
+            let table = document.getElementById('myscreen');
+            table.innerHTML += `${i} multiplication table`
+
+            for(let a = 1; a <= 12; a++){
+                table.innerHTML += `<p>${i} * ${a} = ${i*a}</p>`
+            }
+        }
+
+        for(let i = 1; i <= 5; i ++){
+            let table = document.getElementById('myscreen');
+            table.innerHTML += `${i} subtraction table`
+
+            for(let a = 1; a <= 12; a++){
+                table.innerHTML += `<p>${i} - ${a} = ${i-a}</p>`
+            }
+        }
+
+         for(let i = 1; i <= 5; i ++){
+            let table = document.getElementById('myscreen');
+            table.innerHTML += `${i} addition table`
+
+            for(let a = 1; a <= 12; a++){
+                table.innerHTML += `<p>${i} + ${a} = ${i+a}</p>`
+            }
+        }
+
+         for(let i = 1; i <= 5; i ++){
+            let table = document.getElementById('myscreen');
+            table.innerHTML += `${i} division table`
+
+            for(let a = 1; a <= 12; a++){
+                table.innerHTML += `<p>${i} / ${a} = ${i/a}</p>`
+            }
+        }
+
+        // initialization
+        // while(condition){
+        //     code to execute
+        //     increment/decrement
+        // }
+
+        // initialization
+        // do{
+        //     code to execute
+        //     increment/decrement
+        // }
+        // while(condition)
+
+        let index = 1
+        while(index <= 10){
+            console.log(`Number ${index}`);
+            index++
+            
+        }
+
+        let number = 35
+        do{
+            console.log(`${number}`);
+            number--
+            
+        }
+        while (number >= 20) {
+            
+        }
+    </script>
+
+    <!-- user inputs the number of choice
+    user inputs the add, subtract or multiply -->
+</body>
+</html>

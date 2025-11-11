@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="assignment5.css">
+</head>
+<body>
+     <div>
+        <p id="text1"></p>
+        <p id="text2"></p>
+        <p id="text3"></p>
+        <p id="text4"></p>
+        <p id="text5"></p>
+        <p id="text6"></p>
+        <p id="text7"></p>
+
+     </div>
+    
+    
+
+    <script>
+        let b = prompt('enter value b')
+        let h = prompt('enter value h')
+        let height = prompt('Enter value')
+        let areaoftriangle = Number(1/2) * Number(b) * Number(h)
+        console.log(areaoftriangle);
+        document.getElementById('text1').innerHTML += ` Area of triangle is ${areaoftriangle}`
+        
+        let areaofsquare = Number(b) * Number(2)
+        console.log(areaofsquare);
+        document.getElementById('text2').innerHTML += ` Area of square is ${areaofsquare}`
+
+
+       
+        let areaofcircle = Number(3.14) * Number(b) * Number(2)
+        console.log(areaofsquare);
+        document.getElementById('text3').innerHTML += ` Area of circle is ${areaofcircle}`
+
+        let areaofquadrilateral = Number(1/2) * Number(b) + Number(h) * Number(height)
+        console.log(areaofquadrilateral);
+        document.getElementById('text4').innerHTML += ` Area of quadrilateral is ${areaofquadrilateral}`
+
+        let areaofrhombus = Number(1/2) * Number(b) + Number(h) * Number(1/2 * b * h)
+        console.log(areaofrhombus);
+        document.getElementById('text5').innerHTML += ` Area of rhombus is ${areaofrhombus}`
+
+
+        let areaoftrapezium = Number(b) + Number(h) / Number(2) * Number(height)
+        console.log(areaoftrapezium);
+        document.getElementById('text6').innerHTML += ` Area of trapezoid is ${areaoftrapezium}`
+
+        let areaofparallelogram = Number(b) * Number(h)
+        console.log(areaofparallelogram);
+        document.getElementById('text7').innerHTML += `Area of parallelogram is ${areaofparallelogram}`
+        
+    </script>
+</body>
+</html>

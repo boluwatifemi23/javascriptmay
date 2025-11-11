@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="container-fluid py-5">
+    <div class="col-10 shadow-lg m-auto p-3">
+      <h2 class="text-center text-decoration-underline">TODO-APPLICATION</h2>
+      <div class="alert alert-danger" role="alert" style="display: none;" id="warningmsg">Please enter a todo!</div>
+      <input type="text" class="form-control mb-3" placeholder="enter a todo" id="todo">
+      <button class="btn btn-danger w-100 mb-3" onclick="addtodo()">Add Todo</button>
+      <button class="btn btn-danger w-100 mb-3" onclick="deletetodo()">Clear Todo</button>
+    </div>
+  </div>
+  <div class="container" id="myscreen"></div>
+
+  <script>
+    let allTodos = JSON.parse(localStorage.getItem("todos")) || [] 
+      displayTodos()
+
+    function addtodo(){
+        let todo = document.getElementById('todo').value
+        let myscreen = document.getElementById('myscreen');
+        let warningmsg = document.getElementById('warningmsg');
+
+
+        if (!todo.trim()){
+            warningmsg.style.display = 'block'
+        }
+
+        else {
+            warningmsg.style.display = 'none'
+
+            let todoObject = {
+                task: todo,
+                isCompleted: false
+            }
+
+            allTodos.push(todoObject)
+            // let convertedTodos = JSON.stringify(allTodos)
+            // localStorage.setItem("todos", convertedTodos)
+
+            localStorage.setItem("todos", JSON.stringify(allTodos))
+
+            console.log(allTodos);
+            myscreen.innerHTML = ''
+            
+            displayTodos()
+            document.getElementById('todo').value = ''
+        }
+    }
+
+    function displayTodos(){
+      // let savedTodo = localStorage.getItem("todos") //string
+      // let convTodos = JSON.parse(savedTodo) // array
+
+      // allTodos = JSON.parse(localStorage.getItem("todos")) // array
+
+      let htmlList = '<ol>'
+      for(let i = 0; i < allTodos.length; i++){
+        htmlList += `
+                  <li>${allTodos[i].task} ${allTodos[i].isCompleted ? "(Completed)" : "(Uncompleted)"}</li>
+                  <button class = "btn btn-${allTodos[i].isCompleted ? "warning" : "success"} mb-3" onclick = "markCompleted(${i})">${allTodos[i].isCompleted ? "Undo" : "Done"}</button>
+                  <button class = "btn btn-info mb-3" onclick = "editTodo(${i})">Edit Todo</button>
+                  <button class = "btn btn-warning mb-3" onclick = "deleteTodo(${i})">Delete Todo</button>
+        `
+      }
+      htmlList += '</ol>'
+      myscreen.innerHTML = htmlList  
+    }
+
+    const markCompleted = (i) => {
+      if(allTodos[i].isCompleted == false){
+        allTodos[i].isCompleted = true
+        localStorage.setItem("todos", JSON.stringify(allTodos))
+      }
+      else{
+        allTodos[i].isCompleted = false
+        localStorage.setItem("todos", JSON.stringify(allTodos))
+      }
+
+      displayTodos()
+    }
+
+    const editTodo = (i) => {
+      let newTodo = prompt("Enter a new todo", allTodos[i].task)
+      if(newTodo !== null){
+        allTodos[i].task = newTodo
+        localStorage.setItem("todos", JSON.stringify(allTodos))
+        displayTodos()
+      }
+    }
+
+    const deleteTodo = (i) => {
+      let deleted = confirm (`Are you sure you want to delete ${allTodos[i].task}`)
+      if(deleted){
+        allTodos.splice(i, 1)
+        localStorage.setItem("todos", JSON.stringify(allTodos))
+        displayTodos()
+      }
+    }
+
+    const deleteAllTodos = () => {
+      let deleted = confirm("Are you sure you want to delete all?")
+        if(deleted){
+          allTodos = []
+          localStorage.removeItem("todos")
+          displayTodos()
+        }
+      
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+       .offbulb{
+        width: 250px;
+        height: 250px;
+        border: 1px solid;
+        background-image: url(mediafile/offbulb.png);
+        background-size: cover;
+       }
+
+       .onbulb{
+        width: 250px;
+        height: 250px;
+        border: 1px solid;
+        background-image: url(mediafile/onbulb.png);
+        background-size: cover;
+        background-position: center;
+       }
+    </style>
+</head>
+<body>
+    
+    <div class="offbulb" id="offbulb"></div><br>
+    <button onclick="switchbulb()">switch</button>
+
+
+    <script>
+        function switchbulb() {
+           let offbulb = document.getElementById('offbulb') 
+           offbulb.classList.toggle('onbulb')
+        }
+    </script>
+</body>
+</html>

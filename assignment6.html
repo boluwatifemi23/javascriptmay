@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div{
+            background-color: crimson;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body>
+
+    <div>
+        <p id="text1"></p>
+    </div>
+    
+    <script>
+       let number = prompt('enter value')
+       let number1 = prompt('enter value')
+       let num = Number(number) % Number(number1)
+
+       if(num % 2 == 1){
+        console.log('Odd');
+            document.getElementById('text1').innerHTML = `${num} is odd`
+       }
+
+       else{
+          console.log('even');
+            document.getElementById('text1').innerHTML = `${num} is even`
+       }
+
+       if(num % 2 == 0){
+        console.log('even');
+            document.getElementById('text1').innerHTML = `${num} is even`
+       }
+
+       else{
+          console.log('odd');
+            document.getElementById('text1').innerHTML = `${num} is odd`
+       }
+
+       if(num % 3 == 0){
+        console.log('fizz');
+            document.getElementById('text1').innerHTML = `${num} is fizz`
+       }
+
+       else{
+        console.log('buzz');
+            document.getElementById('text1').innerHTML = `${num} is buzz`
+       }
+
+       if(num % 5 == 0){
+        console.log('buzz');
+            document.getElementById('text1').innerHTML = `${num} is buzz`
+       }
+
+       else{
+        console.log('fizz');
+            document.getElementById('text1').innerHTML = `${num} is fizz`
+       }
+
+       if(num % 3 == 0 && num % 5 == 0 ){
+        console.log('fizzbuzz');
+            document.getElementById('text1').innerHTML = `${num} is fizzbuzz`
+       }
+
+       else{
+           console.log('Null');
+            document.getElementById('type1').innerHTML = `null`
+       }
+    </script>
+</body>
+</html>

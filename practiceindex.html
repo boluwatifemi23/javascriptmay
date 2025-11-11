@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="text1"></h1>
+    <p id="text2"></p>
+    <p id="text3"></p>
+    <h2 id="output1"></h2>
+    <p id="output2"></p>
+
+
+
+    <script>
+    //   prompt user for name
+      var username = prompt("What is your name?")
+      var age = prompt('What is your age')
+
+      alert(`Welcome, ${username}! How are you? Your age is ${age}`)
+ 
+      //  output welcome message
+      document.getElementById("text1").innerHTML = `Welcome, ${username}! <br> How are you? Your age is ${age}`
+
+
+    //using let
+    let mood = "excited"
+    document.getElementById("text2").innerText =   `You must be feeling ${mood} to learn JS.`
+
+    const greeting = "Let's start coding"
+    document.getElementById("text3").innerHTML = greeting;
+
+    // concatenation
+    // innerHTMLandinnertext! difference?
+
+//prompt user for two numbers//
+  var num1 = prompt('Enter the first number here')
+  var num2 = prompt('Enter the second number here')
+
+  //convert strings to numbers//
+  var number1 = Number(num1)
+  var number2 = Number(num2)
+
+  //add the numbers//
+  var sum = 43 + 90;
+
+  //display the result
+  document.getElementById('output1').innerHTML = 'the sum is'
+  document.getElementById('output2').innerHTML = 'sum';
+    </script>
+</body>
+</html>

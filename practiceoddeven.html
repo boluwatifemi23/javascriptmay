@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #background-color {
+
+            width: 200px;
+            height: 200px;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 id="title">NUMBER CHECKER</h1>
+    <p id="warning"></p>
+    <input type="number" placeholder="Enter a Number" id="number"> <br>
+    <button onclick="checknumber()">Check Number</button>
+    <div id="myScreen"></div>
+
+
+    <div id="background-color"></div>
+    <button onclick="changebackground()">Change background</button>
+
+    <script>
+        function checknumber() {
+            let number = document.getElementById('number').value
+            let myScreen = document.getElementById('myScreen')
+            let warning = document.getElementById('warning')
+            let title = document.getElementById('title')
+
+            if (!number) {
+                warning.innerHTML = "Please Enter a Number!"
+                warning.style.color = 'red'
+            }
+
+            else {
+                warning.innerHTML = ''
+                title.innerHTML = 'ODD/EVEN NUMBER CHECKER'
+
+                if (number % 2 == 0) {
+                    myScreen.innerHTML = `${number} is an even number`
+                    console.log(`${number} is an even number`);
+                }
+
+                else {
+                    myScreen.innerHTML = `${number} is an odd number`
+                    console.log(`${number} is an odd number`);
+                }
+
+            }
+
+
+        }
+
+        let background = document.getElementById('background-color')
+        background.style.backgroundColor = 'red'
+
+        function changebackground() {
+            if (background.style.backgroundColor == 'red') {
+                background.style.backgroundColor = 'yellow'
+                background.style.width = '100px'
+                background.style.height = '100px'
+            }
+
+            else {
+                background.style.backgroundColor = 'red'
+                background.style.width = '200px'
+                background.style.height = '200px'
+            }
+        }
+    </script>
+</body>
+
+<!-- download two pictures of a bulb
+one off and another on
+change it using function change background -->
+</html>
